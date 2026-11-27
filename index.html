@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMUNICAQUIZ</title>
+    <link rel="stylesheet" href="style (1).css">
+    <link rel="icon" type="image/png" href="logo.png">
+</head>
+<body>
+
+<!-- REGISTRO DEL JUGADOR -->
+<div id="registro" class="registro">
+
+    <div class="registro-caja">
+
+        <div class="registro-icono">⚡</div>
+
+        <h2>¡Bienvenido a COMUNICAQUIZ!</h2>
+
+        <p>Antes de comenzar, dinos cómo te llamas.</p>
+
+        <input
+            type="text"
+            id="entradaNombre"
+            placeholder="Escribe tu nombre..."
+            maxlength="20"
+        >
+
+        <button onclick="registrarJugador()">
+            Entrar a COMUNICAQUIZ →
+        </button>
+
+        <span id="errorNombre"></span>
+
+    </div>
+
+</div>
+
+  <header>
+    <div class="header-texto">
+        <h2>COMUNICAQUIZ</h2>
+        <p>APRENDE - RESPONDE - SUPERA</p>
+    </div>
+
+    <img src="logo.png" alt="Logo de COMUNICAQUIZ" class="logo-header">
+</header>
+    <main>
+      <section id="bienvenida" class="bienvenida">
+
+    <div class="bienvenida-contenido">
+<span>✦ EXPLORA EL UNIVERSO DE MACONDO ✦</span>
+
+<h1>¡Descubre los secretos de<br>Cien años de soledad!</h1>
+
+<p>
+    Adéntrate en la historia de la familia Buendía,
+    conoce sus personajes y descubre los misterios
+    de Macondo mientras pones a prueba tus conocimientos.
+</p>
+
+<button onclick="mostrarInformacion()">
+    Explorar la obra →
+</button>
+
+    </div>
+
+    <div class="bienvenida-imagen">
+        <img src="bienvenida.jpg" alt="Ilustración de libros y literatura">
+    </div>
+
+</section>
+<!-- SECCIÓN INFORMATIVA -->
+<section id="informacion" class="informacion">
+
+    <div class="info-superior">
+        <button onclick="volverBienvenida()">← Volver al inicio</button>
+        <span>✦ DESCUBRE LA OBRA ✦</span>
+    </div>
+
+    <div class="info-imagen">
+    <img src="macondo.jpg" alt="Ilustración del pueblo de Macondo">
+</div>
+
+        <div class="info-presentacion">
+            <h2>Cien años<br>de soledad</h2>
+
+            <p>
+                Conoce más sobre la novela de
+                <strong>Gabriel García Márquez</strong>
+                antes de poner a prueba tus conocimientos.
+            </p>
+
+            <div class="informacion-contenido">
+
+                <div class="tarjeta-info">
+                    <h3>✍️ Autor</h3>
+                    <p>Gabriel García Márquez</p>
+                </div>
+
+                <div class="tarjeta-info">
+                    <h3>📅 Año</h3>
+                    <p>1967</p>
+                </div>
+
+                <div class="tarjeta-info">
+                    <h3>📖 Género</h3>
+                    <p>Novela</p>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="resumen-novela">
+        <h3>📚 ¿De qué trata la novela?</h3>
+        <p>
+            La historia narra varias generaciones de la familia Buendía,
+            quienes viven en el pueblo ficticio de Macondo. A través de sus
+            experiencias, se presentan temas como el amor, la guerra,
+            el poder, el paso del tiempo y la soledad.
+        </p>
+    </div>
+
+    <div class="info-detalles">
+
+        <div class="personajes-novela">
+            <h3>👥 Personajes principales</h3>
+
+            <div class="lista-personajes">
+                <div><strong>José Arcadio Buendía:</strong> Fundador de Macondo.</div>
+                <div><strong>Úrsula Iguarán:</strong> Figura central de la familia.</div>
+                <div><strong>Coronel Aureliano Buendía:</strong> Participa en numerosas guerras civiles.</div>
+                <div><strong>Melquíades:</strong> Gitano que lleva inventos y conocimientos a Macondo.</div>
+            </div>
+        </div>
+
+        <div class="temas-novela">
+            <h3>✨ Temas principales</h3>
+
+            <div class="etiquetas-temas">
+                <span>La soledad</span>
+                <span>El amor</span>
+                <span>La guerra</span>
+                <span>El poder</span>
+                <span>El paso del tiempo</span>
+                <span>El destino</span>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="continuar-informacion">
+        <button onclick="mostrarCategorias()">
+            Continuar al aprendizaje →
+        </button>
+
+        <button onclick="volverBienvenida()">
+            ← Volver al inicio
+        </button>
+    </div>
+
+</section>
+<!-- PANTALLA DE CATEGORÍAS -->
+            <section id="categorias" class="pantalla-categorias">
+        <div id="contadorRecompensa" class="contador-recompensa">
+    <div>⏳ TIEMPO PARA GANAR XP</div>
+
+    <p>✍️ Gramática: <strong id="tiempoGramatica">Disponible</strong></p>
+
+    <p>📖 Comprensión: <strong id="tiempoComprension">Disponible</strong></p>
+
+    <p>📚 Literatura: <strong id="tiempoLiteratura">Disponible</strong></p>
+
+    <p>🎤 Comunicación oral: <strong id="tiempoOral">Disponible</strong></p>
+</div>
+
+              <div class="titulo-categorias">
+               <span>SELECCIONA TU DESAFÍO</span>
+        <h1>¿Qué quieres aprender hoy?</h1>
+        <p>Elige una categoría y demuestra tus conocimientos.</p>
+              </div>
+
+<!-- PANEL DEL JUGADOR -->
+<div class="panel-jugador">
+
+    <div class="datos-jugador">
+        <div class="avatar">👤</div>
+
+        <div>
+            <h3 id="nombreJugador">Estudiante</h3>
+            <p>¡Sigue aprendiendo!</p>
+            <button onclick="cambiarNombre()">Cambiar nombre</button>
+            <div id="editarNombre" style="display: none; margin-top: 10px;">
+
+    <input
+        type="text"
+        id="nuevoNombre"
+        placeholder="Nuevo nombre"
+        maxlength="20"
+    >
+
+    <button onclick="guardarNuevoNombre()">Guardar</button>
+
+</div>
+        </div>
+    </div>
+
+    <div class="estadisticas">
+        <div>
+            <span>⭐ PUNTOS</span>
+            <h3 id="puntos">0 XP</h3>
+        </div>
+
+        <div>
+            <span>🏆 NIVEL</span>
+            <h3 id="nivel">1</h3>
+        </div>
+
+        <div>
+            <span>🔥 RACHA</span>
+            <h3 id="racha">0</h3>
+        </div>
+    </div>
+    <div class="experiencia">
+    <div class="experiencia-texto">
+        <span>PROGRESO DE NIVEL</span>
+        <span id="textoXP">0 / 100 XP</span>
+    </div>
+
+    <div class="barra-experiencia">
+        <div id="rellenoXP"></div>
+    </div>
+</div>
+
+</div>
+
+
+    <div class="contenedor-categorias">
+
+        <div class="tarjeta-categoria">
+            <div class="icono">👫</div>
+            <h3>Personajes</h3>
+            <p>Familia Buendía y sus integrantes.</p>
+            <button onclick="iniciarQuiz()">Comenzar →</button>
+        </div>
+
+        <div class="tarjeta-categoria">
+            <div class="icono">📖</div>
+            <h3>Argumento</h3>
+            <p>Acontecimientos de la novela.</p>
+            <button onclick="iniciarComprension()">Comenzar →</button>
+        </div>
+
+        <div class="tarjeta-categoria">
+            <div class="icono">📚</div>
+            <h3>Análisis literario</h3>
+            <p>Temas, símbolos y realismo mágico.</p>
+            <button onclick="iniciarLiteratura()">Comenzar →</button>
+        </div>
+
+        <div class="tarjeta-categoria">
+            <div class="icono">📕</div>
+            <h3>Comprensión lectora</h3>
+            <p>Interpretación y reflexión.</p>
+            <button onclick="iniciarOral()">Comenzar →</button>
+        </div>
+
+    </div>
+
+</section>
+<!-- SECCIÓN DE LOGROS -->
+
+<div class="seccion-logros">
+
+    <div class="titulo-logros">
+        <span>🏆 TUS RECOMPENSAS</span>
+        <h2>Mis logros</h2>
+        <p>Completa desafíos y consigue medallas.</p>
+    </div>
+
+    <div class="contenedor-logros">
+
+        <div class="tarjeta-logro" id="logroPrimero">
+            <div class="medalla">🥉</div>
+            <h3>Primer paso</h3>
+            <p>Completa tu primera categoría.</p>
+            <span class="estado-logro">Bloqueado</span>
+        </div>
+
+        <div class="tarjeta-logro" id="logroPerfecto">
+            <div class="medalla">🎯</div>
+            <h3>Perfeccionista</h3>
+            <p>Responde todas correctamente.</p>
+            <span class="estado-logro">Bloqueado</span>
+        </div>
+
+        <div class="tarjeta-logro" id="logroRacha">
+            <div class="medalla">🔥</div>
+            <h3>Imparable</h3>
+            <p>Consigue 5 aciertos consecutivos.</p>
+            <span class="estado-logro">Bloqueado</span>
+        </div>
+
+        <div class="tarjeta-logro" id="logroExperto">
+            <div class="medalla">🏆</div>
+            <h3>Experto</h3>
+            <p>Alcanza el nivel 5.</p>
+            <span class="estado-logro">Bloqueado</span>
+        </div>
+
+    </div>
+
+</div>
+            </section>
+            <!-- PANTALLA DEL QUIZ -->
+
+<section id="pantallaQuiz" class="pantalla-quiz">
+    <div class="estadisticas-quiz">
+    <span>⭐ <strong id="puntosQuiz">0 XP</strong></span>
+    <span>🔥 Racha: <strong id="rachaQuiz">0</strong></span>
+</div>
+
+    <div class="quiz-superior">
+        <span>✍️ GRAMÁTICA Y ORTOGRAFÍA</span>
+        <span id="contadorPregunta">Pregunta 1 de 5</span>
+    </div>
+
+    <div class="barra-progreso">
+        <div id="progresoQuiz"></div>
+    </div>
+
+    <div class="pregunta-caja">
+        <h2 id="textoPregunta">Aquí aparecerá la pregunta</h2>
+
+        <div id="opcionesPregunta" class="opciones-pregunta"></div>
+
+        <p id="resultadoRespuesta"></p>
+
+        <button id="btnSiguiente" onclick="siguientePregunta()" style="display: none;">
+            Siguiente pregunta →
+        </button>
+    </div>
+
+</section>
+    </main>
+    <script src="script.js"></script>
+    
+</body>
+</html>
