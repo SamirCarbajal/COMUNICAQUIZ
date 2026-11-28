@@ -1224,3 +1224,25 @@ header {
     object-fit: contain;
     border-radius: 12px;
 }
+/* FOOTER - AUTORES */
+
+.footer {
+    width: 100%;
+    padding: 15px 10px;
+    margin-top: 40px;
+    text-align: center;
+    border-top: 1px solid #263957;
+    background: #0B1426;
+    box-sizing: border-box;
+}
+
+.footer p {
+    color: #AAB8D0;
+    font-size: 12px;
+    margin: 0 0 5px;
+}
+
+.footer span {
+    color: #7184A5;
+    font-size: 11px;
+}    
